@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мейрам & Нұрайым</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f7f2eb;color:#333}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)),linear-gradient(135deg,#efe2cf,#f8f4ef)}
+h1{font-size:clamp(3rem,8vw,5rem);margin:0;color:#8f6b3f}
+.date{font-size:1.3rem}
+.section{max-width:900px;margin:auto;padding:30px 20px}
+.card{background:white;border-radius:24px;padding:30px;margin:20px 0;box-shadow:0 8px 25px rgba(0,0,0,.08)}
+h2{color:#8f6b3f}
+.btn{display:inline-block;padding:14px 24px;background:#b9925a;color:white;text-decoration:none;border-radius:999px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.box{background:#faf6f0;padding:15px;border-radius:18px}
+.num{font-size:2rem;font-weight:bold}
+footer{text-align:center;padding:40px;color:#666}
+@media(max-width:600px){.timer{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<section class="hero">
+<div>💍</div>
+<h1>Мейрам ♥ Нұрайым</h1>
+<p class="date">11 шілде / июля 2026 • 15:00</p>
+</section>
+
+<div class="section">
+<div class="card">
+<h2>Шақыру • Приглашение</h2>
+<p>Құрметті ағайын-туыс, достар! Сіздерді отбасымыздың құрылған қуанышты күніне ортақ болуға шақырамыз.</p>
+<p>Дорогие родные и друзья! Будем счастливы разделить с вами день создания нашей семьи.</p>
+</div>
+
+<div class="card">
+<h2>Тойға дейін • До свадьбы</h2>
+<div class="timer">
+<div class="box"><div id="d" class="num">0</div>күн</div>
+<div class="box"><div id="h" class="num">0</div>сағ</div>
+<div class="box"><div id="m" class="num">0</div>мин</div>
+<div class="box"><div id="s" class="num">0</div>сек</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Өтетін орны • Место проведения</h2>
+<p><b>Тойхана «Арайлым»</b></p>
+<a class="btn" href="https://www.google.com/maps/place/Тойхана+Арайлым/" target="_blank">📍 Открыть карту</a>
+</div>
+
+<div class="card">
+<h2>С любовью • Ізгі тілекпен</h2>
+<p><b>Мейрам ♥ Нұрайым</b></p>
+</div>
+</div>
+
+<footer>11.07.2026 • 15:00</footer>
+
+<script>
+const target=new Date(2026,6,11,15,0,0).getTime();
+setInterval(()=>{
+let x=target-Date.now();
+if(x<0)x=0;
+d.innerText=Math.floor(x/86400000);
+h.innerText=Math.floor((x%86400000)/3600000);
+m.innerText=Math.floor((x%3600000)/60000);
+s.innerText=Math.floor((x%60000)/1000);
+},1000);
+</script>
+</body>
+</html>
